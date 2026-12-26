@@ -1,36 +1,40 @@
 # Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> When can rules, policies, or model weights written by an agent match or beat a strong baseline at the same or lower cost?
+> What have we overlooked because training neural networks with backpropagation works so well?
 
-In [Jiayi Weng’s formulation of Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/), a coding agent learns from feedback by directly editing a system’s rules, policies, or memory. These edits require no backpropagation.
-
-This list also explores related approaches, including writing model weights directly and combining explicit rules with models fitted to data.
+In Jiayi Weng’s formulation of **Heuristic Learning (HL)**, a coding agent learns from feedback by editing software directly, without backpropagation. In the related field of **weight-space programming**, the agent can edit the weights themselves.
 
 [中文导读](README.zh-CN.md) · [Benchmark comparison](benchmarks.csv) · [Suggest a paper](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 
 ## Contents
 
-- [Start Here](#start-here)
-- [Weight-Space Programming](#weight-space-programming)
-- [Rules and Policies](#rules-and-policies)
-- [Benchmarks](#benchmarks)
-- [Evidence and Controls](#evidence-and-controls)
-- [Star History](#star-history)
+[Start Here](#start-here) · [Weight-Space Programming](#weight-space-programming) · [Rules and Policies](#rules-and-policies) · [Benchmarks](#benchmarks) · [Evidence and Controls](#evidence-and-controls) · [Star History](#star-history)
 
 ## Start Here
 
-- **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** · Jiayi Weng · 2026 · [Code](https://github.com/Trinkle23897/learning-beyond-gradients) — The Breakout agent improves its landing predictor and builds replay tools and regression tests along the way.
-- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)** · Jiayi Weng · 2026 · [Code](https://github.com/Trinkle23897/beating-neural-nets) — Two independent sessions converge on Fisher vectors and ridge regression for ImageNet. The agent designs the procedure and the procedure fits the classifier.
+### Can an agent edit Qwen’s weights to break a reasoning loop?
+
+In [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/), MIT CSAIL asked GPT-6 Astra to improve Qwen3.5-0.8B at math. With thinking enabled, Qwen often ran out of tokens repeating itself. Astra traced the loops to layers 15 and 19. Editing **0.016% of the weights** helped Qwen finish more answers, raising MATH-500 accuracy from **7.9% to 48.1%**. [Experiment 8 logs](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp8_math) · [Edited model](https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming)
+
+### Could agents write an entire model from scratch?
+
+In [A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model), Vals AI gave 200 GPT-Ada agents a **100M-parameter limit**. In 73 hours they built the Transformer *Loch Ericht* without fitting its weights to data. They compiled programs into weights, wrote numerical tables by hand and revised the model using aggregate scores. Loch Ericht solved **32 of 40** grade-school word problems the author wrote after the run.
+
+### Could an agent tackle ImageNet without a neural network?
+
+In [Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/), Jiayi Weng showed how an agent improved its [Breakout policy](https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout) by revising the code between trials. ImageNet was the task he could hardly imagine solving this way.
+
+Six months later, he tried. In [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), Weng barred neural nets and gradient descent. Two coding agents independently chose Fisher vectors and ridge regression. Fitted on ImageNet-1K, the better classifier reached **66.0% top-1 accuracy**, ahead of TorchVision’s AlexNet at **56.5%**. [Code and results](https://github.com/Trinkle23897/beating-neural-nets)
+
+On an H200, AlexNet had lower single-image p95 latency (17.38 ms vs. 20.77 ms). [Which methods still win at the same cost or latency?](#benchmarks)
 
 ## Weight-Space Programming
 
-A strategy can live in source code or in a network’s weights. Look for the feedback that led to the next edit. A one-shot construction gives a useful baseline.
+How much feedback does the agent get? Compare MIT’s [one-shot MinAtar networks](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp5_write_from_scratch) with its [Go network](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp6_go_from_scratch), where the agent could test and revise its work.
 
-- **[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)** · MIT CSAIL · 2026 — Experiments 5 and 6 contrast one-shot weight writing in MinAtar with a Go agent that can test and revise its weights.
 - **[Interpretable Weight-Space Programming](https://arxiv.org/abs/2611.18114)** · arXiv · 2026 · [Code](https://github.com/csinva/weight-space-programming-autoresearch) — For algorithmic and language tasks, an agent revises weight-generating code on visible examples. The authors then test the models on hidden examples.
 - **[Weight-Space Programming Doesn’t Need Transformers](https://arxiv.org/abs/2611.22055)** · arXiv · 2026 · [Code](https://github.com/effl-lab/Weight-Space-Programming) — Given a choice of architecture for ARC science questions, three LLMs independently build sparse concept tables. Later generations see a parent model and its validation score.
 - **[Let’s Ask Claude Code to Write Down Your Model Weights](https://wangdongdong.wang/beyond/aiwriteweight/)** · Dong Wang · 2026 — Claude Code constructs MNIST convolution kernels from formulas. Training images supply normalization statistics and ridge regression fits the output layer.
-- **[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)** · Vals AI · 2026 — Agents compile algorithms into Transformer weights and repeatedly receive aggregate scores on the same test sets.
 
 ## Rules and Policies
 

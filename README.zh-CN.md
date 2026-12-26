@@ -1,36 +1,40 @@
 # Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> 智能体写出的规则、策略或模型权重，什么时候能以相同或更低的成本追平甚至超越强基线？
+> 反向传播如此成功，我们会不会因此忽略了其他的学习方法？
 
-按 [Jiayi Weng 对启发式学习（Heuristic Learning，HL）的定义](https://trinkle23897.github.io/learning-beyond-gradients/)，编程智能体根据反馈直接修改系统的规则、策略或记忆。每次修改都是一次无需反向传播的学习更新。
-
-这份清单也关注相邻方向，包括让智能体直接写出模型权重，或将显式规则与从数据中拟合的模型结合使用。
+在 Jiayi Weng 提出的**启发式学习**（Heuristic Learning，HL）中，编程智能体根据反馈直接修改软件，这一步无需反向传播。在相关的**权重空间编程**研究中，智能体还能直接修改模型权重。
 
 [English](README.md) · [评测协议对照表](benchmarks.csv) · [推荐论文](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 
 ## 目录
 
-- [从这里读起](#从这里读起)
-- [权重空间编程](#权重空间编程)
-- [规则与策略](#规则与策略)
-- [评测基准](#评测基准)
-- [对照实验](#对照实验)
-- [Star History](#star-history)
+[从这里读起](#从这里读起) · [权重空间编程](#权重空间编程) · [规则与策略](#规则与策略) · [评测基准](#评测基准) · [对照实验](#对照实验) · [Star History](#star-history)
 
 ## 从这里读起
 
-- **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** · Jiayi Weng · 2026 · [代码](https://github.com/Trinkle23897/learning-beyond-gradients) — 打砖块的智能体一边改进落点预测，一边建立回放工具和回归测试。
-- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)** · Jiayi Weng · 2026 · [代码](https://github.com/Trinkle23897/beating-neural-nets) — 两次独立的 ImageNet 实验都选了 Fisher 向量和岭回归。智能体设计学习程序，程序再从数据中拟合分类器。
+### 能不能直接改权重，帮 Qwen 跳出思维循环？
+
+在 [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) 中，MIT CSAIL 请 GPT-6 Astra 提高 Qwen3.5-0.8B 的数学成绩。Astra 发现，开启思考模式后，Qwen 经常反复推理，耗尽 token 也写不出答案。Astra 在第 15 和 19 层做了修改，只涉及全部权重的 **0.016%**。Qwen 得以答完更多题，MATH-500 准确率从 **7.9% 升至 48.1%**。[实验 8 日志](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp8_math) · [修改后的模型](https://huggingface.co/RikiyaT/Qwen3.5-0.8B-weight-space-programming)
+
+### 既然能改，能不能从零写出整个模型？
+
+在 [A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model) 中，Vals AI 把参数上限定在 **1 亿（100M）**。200 个 GPT-Ada 智能体花了 73 小时，从零构建出一个名叫 *Loch Ericht* 的 Transformer。它们把程序编译成权重，手写数值表，再根据汇总分数反复修改，全程没有用数据拟合权重。实验结束后，作者另出了 40 道小学数学应用题，模型答对了 **32 道**。
+
+### 要是不用神经网络，还能做 ImageNet 分类吗？
+
+Jiayi Weng 在 [Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/) 里记录了智能体如何根据每轮试验的反馈，修改[打砖块的策略代码](https://github.com/Trinkle23897/learning-beyond-gradients/tree/main/atari/breakout)。当时，他很难想象这套办法能用来做 ImageNet 分类。
+
+半年后，他真的试了。在 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) 中，Weng 禁用了神经网络和梯度下降。两个智能体各自选中了 Fisher 向量和岭回归。用 ImageNet-1K 训练集拟合后，表现更好的分类器取得了 **66.0% 的 Top-1 准确率**，超过 TorchVision 版 AlexNet 的 **56.5%**。[代码与结果](https://github.com/Trinkle23897/beating-neural-nets)
+
+但在 H200 上，AlexNet 的单图 p95 延迟更低，为 17.38 毫秒，智能体写出的分类器则为 20.77 毫秒。[如果成本或延迟不能增加，哪些方法还能赢？](#评测基准)
 
 ## 权重空间编程
 
-同一套策略可以写成源代码，也可以写进网络权重。读这些实验时，留意智能体根据什么反馈做了下一次修改。一次写成的网络可以作为对照。
+MIT 还有一组值得对读的实验。在 [MinAtar](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp5_write_from_scratch) 上，智能体需要一次写出网络权重。在[围棋](https://github.com/RikiyaT/lm_understand-logs/tree/main/exp6_go_from_scratch)任务中，它可以先做前向测试，再修改权重。
 
-- **[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)** · MIT CSAIL · 2026 — 实验 5 让模型一次写出 MinAtar 网络的权重，实验 6 则允许模型在围棋任务中穿插前向测试，再修改权重。
 - **[Interpretable Weight-Space Programming](https://arxiv.org/abs/2611.18114)** · arXiv · 2026 · [代码](https://github.com/csinva/weight-space-programming-autoresearch) — 在算法和语言任务上，智能体根据可见样本的结果修改生成权重的代码，研究者再用隐藏样本检验模型。
 - **[Weight-Space Programming Doesn’t Need Transformers](https://arxiv.org/abs/2611.22055)** · arXiv · 2026 · [代码](https://github.com/effl-lab/Weight-Space-Programming) — 在 ARC 科学选择题上，三个模型自由设计架构时都构造了稀疏概念表。后续迭代能看到上一代的模型和验证分数。
 - **[Let’s Ask Claude Code to Write Down Your Model Weights](https://wangdongdong.wang/beyond/aiwriteweight/zh/)** · Dong Wang · 2026 — Claude Code 用公式构造 MNIST 卷积核，归一化统计量来自训练图片，最后一层由岭回归拟合。
-- **[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)** · Vals AI · 2026 — 智能体将算法编译为 Transformer 权重。开发期间，同一批测试集的汇总分数会反复反馈给智能体。
 
 ## 规则与策略
 
