@@ -1,6 +1,10 @@
 # Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> 在启发式学习中，编程智能体根据运行反馈反复改进可以复用的程序。
+> 智能体写出的规则、策略或模型权重，什么时候能以相同或更低的成本追平甚至超越强基线？
+
+按 [Jiayi Weng 对启发式学习（Heuristic Learning，HL）的定义](https://trinkle23897.github.io/learning-beyond-gradients/)，编程智能体根据反馈直接修改系统的规则、策略或记忆。每次修改都是一次无需反向传播的学习更新。
+
+这份清单也关注相邻方向，包括让智能体直接写出模型权重，或将显式规则与从数据中拟合的模型结合使用。
 
 [English](README.md) · [评测协议对照表](benchmarks.csv) · [推荐论文](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 

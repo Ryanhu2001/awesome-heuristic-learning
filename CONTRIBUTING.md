@@ -4,7 +4,7 @@ Add a primary source and one sentence explaining a decision a reader can make af
 
 ## Scope
 
-Core entries show an agent using observations to modify a reusable program. Adjacent work belongs when it supplies a specific comparison, evaluation design or failure mode. Label a repository demo, essay, project page or preprint accurately. A short description of a failed attempt is useful when the protocol is clear.
+Core entries show how a coding agent learns from feedback by directly editing software without backpropagation. Related work on agent-written weights, hybrid methods, or evaluation belongs when it offers a concrete comparison or exposes a failure mode. Label a repository demo, essay, project page or preprint accurately. A short description of a failed attempt is useful when the protocol is clear.
 
 ## Checklist
 

@@ -1,6 +1,10 @@
 # Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> Heuristic learning is a process in which a coding agent uses feedback to improve a reusable program.
+> When can rules, policies, or model weights written by an agent match or beat a strong baseline at the same or lower cost?
+
+In [Jiayi Weng’s formulation of Heuristic Learning](https://trinkle23897.github.io/learning-beyond-gradients/), a coding agent learns from feedback by directly editing a system’s rules, policies, or memory. These edits require no backpropagation.
+
+This list also explores related approaches, including writing model weights directly and combining explicit rules with models fitted to data.
 
 [中文导读](README.zh-CN.md) · [Benchmark comparison](benchmarks.csv) · [Suggest a paper](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 
