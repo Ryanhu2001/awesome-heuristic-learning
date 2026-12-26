@@ -1,42 +1,64 @@
 # Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A short reading list on how coding agents turn experience into reusable programs.
+> Heuristic learning is a process in which a coding agent uses feedback to improve a reusable program.
 
-[中文导读](README.zh-CN.md) · [Benchmark comparison](benchmarks.csv) · [Contributing](CONTRIBUTING.md)
+[中文导读](README.zh-CN.md) · [Benchmark comparison](benchmarks.csv) · [Suggest a paper](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 
-A Breakout agent misses the ball. On its next attempt it might improve the landing predictor, add a detector for a stuck loop, or write a regression test. **What did the agent change, and does the change help on a new instance?** Those two questions guide this list.
+## Contents
 
-## Start here
+- [Start Here](#start-here)
+- [Weight-Space Programming](#weight-space-programming)
+- [Rules and Policies](#rules-and-policies)
+- [Benchmarks](#benchmarks)
+- [Evidence and Controls](#evidence-and-controls)
+- [Star History](#star-history)
 
-1. **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** · Jiayi Weng · [Code](https://github.com/Trinkle23897/learning-beyond-gradients)  
-   Start with the Breakout case study. The policy, the tools for inspecting failures and the tests all evolve together.
-2. **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)** · Jiayi Weng · [Code](https://github.com/Trinkle23897/beating-neural-nets)  
-   Follow the ImageNet experiments. The agent edits code while the resulting classifier fits weights by ridge regression. These are two distinct ways to learn.
+## Start Here
 
-## What can an agent learn to write?
+- **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** · Jiayi Weng · 2026 · [Code](https://github.com/Trinkle23897/learning-beyond-gradients) — The Breakout agent improves its landing predictor and builds replay tools and regression tests along the way.
+- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)** · Jiayi Weng · 2026 · [Code](https://github.com/Trinkle23897/beating-neural-nets) — Two independent sessions converge on Fisher vectors and ridge regression for ImageNet. The agent designs the procedure and the procedure fits the classifier.
 
-These papers share a mechanism, even when their authors use different names for it.
+## Weight-Space Programming
 
-| Program | Paper | What to look for |
+A strategy can live in source code or in a network’s weights. Look for the feedback that led to the next edit. A one-shot construction gives a useful baseline.
+
+- **[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)** · MIT CSAIL · 2026 — Experiments 5 and 6 contrast one-shot weight writing in MinAtar with a Go agent that can test and revise its weights.
+- **[Interpretable Weight-Space Programming](https://arxiv.org/abs/2611.18114)** · arXiv · 2026 · [Code](https://github.com/csinva/weight-space-programming-autoresearch) — For algorithmic and language tasks, an agent revises weight-generating code on visible examples. The authors then test the models on hidden examples.
+- **[Weight-Space Programming Doesn’t Need Transformers](https://arxiv.org/abs/2611.22055)** · arXiv · 2026 · [Code](https://github.com/effl-lab/Weight-Space-Programming) — Given a choice of architecture for ARC science questions, three LLMs independently build sparse concept tables. Later generations see a parent model and its validation score.
+- **[Let’s Ask Claude Code to Write Down Your Model Weights](https://wangdongdong.wang/beyond/aiwriteweight/)** · Dong Wang · 2026 — Claude Code constructs MNIST convolution kernels from formulas. Training images supply normalization statistics and ridge regression fits the output layer.
+- **[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)** · Vals AI · 2026 — Agents compile algorithms into Transformer weights and repeatedly receive aggregate scores on the same test sets.
+
+## Rules and Policies
+
+- **[CLIPPER](https://arxiv.org/abs/2610.14006)** · arXiv · 2026 — A coding model builds a classifier from labeled examples, adding one executable rule at a time.
+- **[PolicySmith](https://daehyeok.kim/assets/papers/policysmith-hotnets25.pdf)** · HotNets · 2025 — Trace replay guides cache policy search. A second case study puts generated congestion controllers into the Linux kernel.
+- **[Heuristic Learning for Active Flow Control](https://arxiv.org/abs/2607.11565)** · arXiv · 2026 — Agents use a simulator’s public interface to design, test and revise explicit control laws.
+- **[Learning and Transferring Closed-Loop Robot Software](https://arxiv.org/abs/2609.19906)** · arXiv · 2026 — The authors compare transfer to new tasks using initial programs, simulation-refined programs or no reference code.
+- **[Digital Red Queen](https://arxiv.org/abs/2601.03335)** · GECCO · 2026 · [Code](https://github.com/SakanaAI/drq) — Varying how many past champions a program faces reveals when it learns to handle unfamiliar opponents.
+
+## Benchmarks
+
+| Benchmark | Scope | What the agent does |
 | --- | --- | --- |
-| Classification rules | [CLIPPER](https://arxiv.org/abs/2610.14006) | How a coding model adds one interpretable rule at a time from labeled examples. |
-| Cache and congestion policies | [PolicySmith](https://daehyeok.kim/assets/papers/policysmith-hotnets25.pdf) | How trace replay guides a search for a better cache policy, and what it takes to run a congestion controller in the kernel. |
-| Flow controllers | [Heuristic Learning for Active Flow Control](https://arxiv.org/abs/2607.11565) | How an agent revises an explicit control law using only the simulator's public interface. |
-| Robot software | [Learning and Transferring Closed-Loop Robot Software](https://arxiv.org/abs/2609.19906) | Whether a new task benefits more from a first draft or from code refined in simulation. |
-| Game strategies | [Digital Red Queen](https://arxiv.org/abs/2601.03335) | Why finding a specialist for every opponent can be easier than finding one program that handles them all. |
+| [GenesisBench](https://github.com/benchflow-ai/GenesisBench) | 9 tasks | Revisit Weng’s first essay with starter and reference scores as anchors. |
+| [Heuristic Bench](https://alantian.net/pub/tian2026heuristics/paper.pdf) · [Talk](https://alantian.net/pub/tian2026heuristics/prez-talk/) | 45 tasks | Revise policies using trajectories and scores, then evaluate the saved programs on fresh seeds. |
+| [EvoPolicyGym](https://arxiv.org/abs/2607.02440) | 16 environments | Allocate a fixed interaction budget across testing, diagnosis and revision. |
+| [ControlHarbor](https://arxiv.org/abs/2611.16867) | 44 tasks | Build controllers without neural networks or gradient learning and test them under physical perturbations. |
+| [AAArena](https://arxiv.org/abs/2610.12341) | 12 games | Choose opponents and analyze replays to compete against archived human-written programs. |
 
-## How do we measure progress?
+## Evidence and Controls
 
-| Benchmark | What the evaluation isolates |
-| --- | --- |
-| [GenesisBench](https://github.com/benchflow-ai/GenesisBench) | Nine tasks derived from Weng's first essay, with starter and reference scores as anchors. |
-| [Heuristic Bench](https://alantian.net/pub/tian2026heuristics/paper.pdf) · [Talk](https://alantian.net/pub/tian2026heuristics/prez-talk/) | Agents revise policies using trajectories and scores across 45 tasks. A separate process evaluates the saved programs on fresh seeds. |
-| [EvoPolicyGym](https://arxiv.org/abs/2607.02440) | How agents spend a fixed interaction budget on testing, diagnosis and revision. |
-| [ControlHarbor](https://arxiv.org/abs/2611.16867) | Whether controllers written without neural networks or gradient learning satisfy task requirements under physical perturbations. |
-| [AAArena](https://arxiv.org/abs/2610.12341) | How agents use replays and opponent selection to climb a leaderboard of archived human-written programs. |
+- **[When Does Feedback Help?](https://arxiv.org/abs/2612.02313)** · arXiv · 2026 — On the hardest coding problems studied, independent sampling outperformed every iterative feedback method tested at the same inference budget.
 
-**One control worth running.** Give the same model the same budget to write several independent candidates. Use the same validation procedure to select a program from each group, then compare on fresh cases. [When Does Feedback Help?](https://arxiv.org/abs/2612.02313) shows why this comparison matters on hard coding problems.
+## Contributing
 
-## Suggest a paper
+Open an [issue](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new) or [pull request](CONTRIBUTING.md) with a primary link and one sentence on what changed between attempts and how the result was tested. Replications and negative results are welcome.
 
-Open an issue or pull request with a primary link and a sentence explaining what feedback changed the program and how the authors tested it. Negative results are welcome.
+## Star History
+
+<a href="https://www.star-history.com/?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left&amp;theme=dark">
+    <img alt="GitHub stars over time for Ryanhu2001/awesome-heuristic-learning" src="https://api.star-history.com/svg?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left" width="100%">
+  </picture>
+</a>

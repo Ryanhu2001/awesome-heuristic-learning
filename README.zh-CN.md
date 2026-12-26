@@ -1,42 +1,64 @@
-# Awesome Heuristic Learning 中文导读
+# Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[English](README.md) · [评测协议对照表](benchmarks.csv) · [收录说明](CONTRIBUTING.md)
+> 在启发式学习中，编程智能体根据运行反馈反复改进可以复用的程序。
 
-打砖块时，球又没接住。一个编程智能体可能会改落点预测，写个检测器识别反复卡住的局面，或者把这次失误做成回归测试。这份清单关心两个问题。**反馈让智能体改了什么？改完的程序换个场景还管用吗？**
+[English](README.md) · [评测协议对照表](benchmarks.csv) · [推荐论文](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new)
 
-## 从两篇文章开始
+## 目录
 
-1. [Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/) · Jiayi Weng · [代码](https://github.com/Trinkle23897/learning-beyond-gradients)  
-   先读 Breakout 的案例。除了游戏策略，智能体还逐步搭建了回放、诊断和测试工具。它从每次失败中积累了哪些能留给下一次的东西？
-2. [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) · Jiayi Weng · [代码](https://github.com/Trinkle23897/beating-neural-nets)  
-   再看 ImageNet 实验。智能体通过修改代码学习，代码里的分类器又通过岭回归拟合权重。读这类实验时，值得把这两个过程拆开看。
+- [从这里读起](#从这里读起)
+- [权重空间编程](#权重空间编程)
+- [规则与策略](#规则与策略)
+- [评测基准](#评测基准)
+- [对照实验](#对照实验)
+- [Star History](#star-history)
 
-## 智能体能学会写什么？
+## 从这里读起
 
-这些工作使用的术语各有不同，共同点是智能体能用反馈改进一份可重复运行的程序。
+- **[Learning Beyond Gradients](https://trinkle23897.github.io/learning-beyond-gradients/)** · Jiayi Weng · 2026 · [代码](https://github.com/Trinkle23897/learning-beyond-gradients) — 打砖块的智能体一边改进落点预测，一边建立回放工具和回归测试。
+- **[Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)** · Jiayi Weng · 2026 · [代码](https://github.com/Trinkle23897/beating-neural-nets) — 两次独立的 ImageNet 实验都选了 Fisher 向量和岭回归。智能体设计学习程序，程序再从数据中拟合分类器。
 
-| 程序 | 工作 | 推荐读法 |
+## 权重空间编程
+
+同一套策略可以写成源代码，也可以写进网络权重。读这些实验时，留意智能体根据什么反馈做了下一次修改。一次写成的网络可以作为对照。
+
+- **[Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)** · MIT CSAIL · 2026 — 实验 5 让模型一次写出 MinAtar 网络的权重，实验 6 则允许模型在围棋任务中穿插前向测试，再修改权重。
+- **[Interpretable Weight-Space Programming](https://arxiv.org/abs/2611.18114)** · arXiv · 2026 · [代码](https://github.com/csinva/weight-space-programming-autoresearch) — 在算法和语言任务上，智能体根据可见样本的结果修改生成权重的代码，研究者再用隐藏样本检验模型。
+- **[Weight-Space Programming Doesn’t Need Transformers](https://arxiv.org/abs/2611.22055)** · arXiv · 2026 · [代码](https://github.com/effl-lab/Weight-Space-Programming) — 在 ARC 科学选择题上，三个模型自由设计架构时都构造了稀疏概念表。后续迭代能看到上一代的模型和验证分数。
+- **[Let’s Ask Claude Code to Write Down Your Model Weights](https://wangdongdong.wang/beyond/aiwriteweight/zh/)** · Dong Wang · 2026 — Claude Code 用公式构造 MNIST 卷积核，归一化统计量来自训练图片，最后一层由岭回归拟合。
+- **[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)** · Vals AI · 2026 — 智能体将算法编译为 Transformer 权重。开发期间，同一批测试集的汇总分数会反复反馈给智能体。
+
+## 规则与策略
+
+- **[CLIPPER](https://arxiv.org/abs/2610.14006)** · arXiv · 2026 — 模型根据标注样本逐条添加可执行规则，构建可解释的分类器。
+- **[PolicySmith](https://daehyeok.kim/assets/papers/policysmith-hotnets25.pdf)** · HotNets · 2025 — 回放访问记录来搜索缓存策略，另一个案例把生成的拥塞控制器部署到 Linux 内核。
+- **[Heuristic Learning for Active Flow Control](https://arxiv.org/abs/2607.11565)** · arXiv · 2026 — 智能体通过模拟器的公开接口设计、测试和修改显式控制律。
+- **[Learning and Transferring Closed-Loop Robot Software](https://arxiv.org/abs/2609.19906)** · arXiv · 2026 — 在新任务上比较三种条件下的迁移效果，分别提供初稿、仿真反馈改进后的程序或不提供参考代码。
+- **[Digital Red Queen](https://arxiv.org/abs/2601.03335)** · GECCO · 2026 · [代码](https://github.com/SakanaAI/drq) — 通过改变历史冠军池的大小，检验演化出的程序能否应对陌生对手。
+
+## 评测基准
+
+| 基准 | 规模 | 智能体的任务 |
 | --- | --- | --- |
-| 分类规则 | [CLIPPER](https://arxiv.org/abs/2610.14006) | 看模型怎样根据标注样本，一次添一条可解释的规则。 |
-| 缓存与拥塞控制策略 | [PolicySmith](https://daehyeok.kim/assets/papers/policysmith-hotnets25.pdf) | 回放访问记录可以检验缓存策略。换成要在内核中运行的拥塞控制器，还得解决哪些问题？ |
-| 流体控制器 | [Heuristic Learning for Active Flow Control](https://arxiv.org/abs/2607.11565) | 只通过模拟器的公开接口，智能体如何逐步改出可执行的控制律？ |
-| 机器人软件 | [Learning and Transferring Closed-Loop Robot Software](https://arxiv.org/abs/2609.19906) | 换一个新任务，参考初稿与参考经过仿真反馈修改的代码，效果差多少？ |
-| 游戏策略 | [Digital Red Queen](https://arxiv.org/abs/2601.03335) | 给每个对手分别写一个克星，和写一个能应付许多对手的程序，难度差在哪？ |
+| [GenesisBench](https://github.com/benchflow-ai/GenesisBench) | 9 项任务 | 复现 Weng 第一篇文章的实验，以初始程序和文章参考成绩标定分数。 |
+| [Heuristic Bench](https://alantian.net/pub/tian2026heuristics/paper.pdf) · [演讲](https://alantian.net/pub/tian2026heuristics/prez-talk/) | 45 项任务 | 根据轨迹和分数修改策略，再换随机种子独立复测。 |
+| [EvoPolicyGym](https://arxiv.org/abs/2607.02440) | 16 个环境 | 把有限的交互次数分配给测试、诊断和修改。 |
+| [ControlHarbor](https://arxiv.org/abs/2611.16867) | 44 项任务 | 在禁用神经网络和梯度学习的条件下编写控制器，并检验其抗物理扰动能力。 |
+| [AAArena](https://arxiv.org/abs/2610.12341) | 12 个游戏 | 自主选择对手、分析回放，再与人类选手历年提交的程序比较。 |
 
-## 怎样衡量进步？
+## 对照实验
 
-| 评测 | 重点 |
-| --- | --- |
-| [GenesisBench](https://github.com/benchflow-ai/GenesisBench) | 从 Weng 的第一篇文章整理出九个任务，用初始程序和文章中的参考成绩标定分数。 |
-| [Heuristic Bench](https://alantian.net/pub/tian2026heuristics/paper.pdf) · [演讲](https://alantian.net/pub/tian2026heuristics/prez-talk/) | 智能体根据轨迹和分数反复改写策略，评测方用新种子独立复测，覆盖 45 个任务。 |
-| [EvoPolicyGym](https://arxiv.org/abs/2607.02440) | 交互次数有限时，智能体怎样把机会分给测试、诊断和修改？ |
-| [ControlHarbor](https://arxiv.org/abs/2611.16867) | 不用神经网络和梯度学习，控制器在物理条件发生变化时还能满足要求吗？ |
-| [AAArena](https://arxiv.org/abs/2610.12341) | 智能体怎样选择对手、分析回放和修改代码，在历史人类选手提交的程序中提高排名？ |
+- **[When Does Feedback Help?](https://arxiv.org/abs/2612.02313)** · arXiv · 2026 — 在该研究最难的一组编程题上，同一推理预算下的独立采样胜过了所有受测的反馈迭代方法。
 
-**值得加的一组对照实验**
+## 参与维护
 
-给同一个模型相同的预算，让它独立写出多个候选程序。用同一套验证流程，分别从独立采样组和反馈迭代组中选出一个程序，再到新样本上比较。[When Does Feedback Help?](https://arxiv.org/abs/2612.02313) 展示了为什么解难题时尤其需要这个对照。
+欢迎[开 Issue](https://github.com/Ryanhu2001/awesome-heuristic-learning/issues/new) 或[提交 PR](CONTRIBUTING.md)。请附原始链接，用一句话说明每轮修改了什么、如何验证结果。也欢迎复现和有启发性的失败实验。
 
-## 推荐下一篇
+## Star History
 
-欢迎开 Issue 或提交 PR。请附上原始链接，用一句话说明什么反馈改变了程序，以及作者怎样检验改动。我们也收录有启发性的失败实验。
+<a href="https://www.star-history.com/?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left&amp;theme=dark">
+    <img alt="GitHub Star 数量变化 · Ryanhu2001/awesome-heuristic-learning" src="https://api.star-history.com/svg?repos=Ryanhu2001%2Fawesome-heuristic-learning&amp;type=date&amp;legend=top-left" width="100%">
+  </picture>
+</a>
