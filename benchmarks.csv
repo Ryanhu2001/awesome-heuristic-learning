@@ -1,0 +1,17 @@
+protocol,scope,submitted_or_scored_artifact,feedback_or_search,selection_or_test,comparison,primary_source
+GenesisBench LBG,9 packages,Policy or controller,Public evaluator and starter,Independent hidden replay,Starter 0 and article reference 100,https://github.com/benchflow-ai/GenesisBench/blob/main/docs/learning-beyond-gradients-suite.md
+Heuristic Bench,45 tasks,Executable policy,Trajectories and metrics across attempts,Separate measurement seeds and run champion,Relative model ranks plus selected non-LLM comparisons,https://alantian.net/pub/tian2026heuristics/paper.pdf
+EvoPolicyGym Core16,16 environments,Policy program,128 development episodes,16 validation and 32 assessment cases per environment,Rank across model-harness pairs,https://arxiv.org/abs/2607.02440
+AAArena,12 games,Game agent,Matches and replay analysis,Frozen opponent pools,Elo and rank against human archives,https://arxiv.org/abs/2610.12341
+ControlHarbor,44 tasks on 13 plants,Python controller,One-hour search without neural networks or gradient learning,Held-out seeds and task-specific gates,Feasibility including three locomotion parity gates,https://arxiv.org/abs/2611.16867
+MLE-bench original,75 competitions,Prediction CSV,Own validation and format checker,Offline task metric,Historical Kaggle medals,https://arxiv.org/abs/2410.07095
+MLE-Bench Revised,72 problems,Competition solution,Up to three leaderboard submissions,Hidden evaluation,Reference solution percentile,https://deploymentsafety.openai.com/gpt-6-3-astra/agentreplay
+AIRS-Bench,20 tasks,Research solution predictions,Research cycle without baseline code,Task metrics,Published state of the art,https://arxiv.org/abs/2602.06855
+FrontierML,21 tasks,Inference service,Training and data spending budget,Isolated out-of-distribution tests,Task scores by spending budget,https://www.frontierml.org/blog/
+AutoScientistBench,104 tasks,Source patch,Working paper implementation and development data,Independent rebuild and hidden evaluation over seeds,Improvement margin and baseline variation,https://visual-ai.github.io/autoscientistbench/
+MLS-Bench,140 tasks,Specified ML component,Controlled edits and testing,Generalization across settings or scales,Human-designed components,https://arxiv.org/abs/2605.08678
+AI4AI-Bench,10 tasks,Source patch,Up to four hours of exploration,Fresh training and frozen selection,Reference training recipe,https://github.com/Einsia/AI4AI-Bench
+DeltaML-Bench,48 tasks,Research repository changes,Compute-limited experimentation,Task-specific evaluation,Published baselines,https://arxiv.org/abs/2608.19653
+ResearchGym,5 papers and 39 subtasks,Research implementation,Baselines available and proposed method withheld,Containerized paper evaluation,Paper-specific targets,https://arxiv.org/abs/2602.15112
+DiscoBench,Subset of generated tasks,ML algorithm component,Search over specified algorithm parts,Held-out datasets,Generalization of discovered algorithms,https://disco-gen.github.io/
+ALE-Bench,AtCoder Heuristic Contests,Optimization solver,Interactive test runs,Contest-style scoring,Contest performance,https://arxiv.org/abs/2506.09050
